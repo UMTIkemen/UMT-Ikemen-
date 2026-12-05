@@ -966,4 +966,44 @@ function menu.f_commandlistRender(sec, t)
 	end
 end
 
+-- Training: the Scaling row of the attack data list. Learned estimate: the first hit of a combo shows what a move does
+-- unscaled; later hits of that same move (same character and state) are shown as a percentage of that.
+do
+	local ref, S = {}, {life = nil, hits = 0, idle = 0, inCombo = false}
+	hook.add('loop#training', 'learnedScaling', function()
+		pcall(function()
+			local oldid = id()
+			if not player(2) then return end
+			local lifeNow, hurt = life(), (moveType() == 'H')
+			if not S.inited then S.inited = true mapSet('_pots_attackdata_scaling_display', 100) end
+			playerId(oldid)
+			local key = 'none'
+			if player(1) then
+				key = tostring(name()) .. ':' .. tostring(stateNo())
+			end
+			playerId(oldid)
+			if S.life ~= nil and lifeNow < S.life and hurt then
+				local lost = S.life - lifeNow
+				if not S.inCombo then S.inCombo, S.hits = true, 0 end
+				S.hits = S.hits + 1
+				local pct = 100
+				if S.hits == 1 or not ref[key] then
+					if not ref[key] or lost > ref[key] then ref[key] = lost end
+				else
+					pct = math.max(0, math.min(100, lost * 100 / ref[key]))
+				end
+				if player(2) then mapSet('_pots_attackdata_scaling_display', pct) end
+				playerId(oldid)
+			end
+			S.life = lifeNow
+			if S.inCombo then
+				if hurt then S.idle = 0 else
+					S.idle = S.idle + 1
+					if S.idle > 2 then S.inCombo = false end
+				end
+			end
+		end)
+	end)
+end
+
 return menu

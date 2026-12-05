@@ -1,4 +1,68 @@
 [statedef -2]
+[State -2, Return to stage music at round end]
+type=PlayBGM
+triggerall=!IsHelper&&Map(MemoriesMusic)
+trigger1=RoundState!=2
+source="stagedef"
+ignorehitpause=1
+[State -2, Clear Rivals music flag]
+type=MapSet
+triggerall=!IsHelper&&Map(MemoriesMusic)
+trigger1=RoundState!=2
+map="MemoriesMusic"
+value=0
+ignorehitpause=1
+; Memories of Rivals: Musou Tensei upgrade, 20 seconds of boost regeneration.
+[State -2, Clear Memories outside combat]
+type=MapSet
+trigger1=!IsHelper
+trigger1=RoundState!=2||!Alive
+map="MemoriesTimer"
+value=0
+ignorehitpause=1
+[State -2, Clear Memories selection at round end]
+type=MapSet
+trigger1=!IsHelper
+trigger1=RoundState!=2||!Alive
+map="MemoriesChosen"
+value=0
+ignorehitpause=1
+[State -2, Clear Memories regeneration clock at round end]
+type=MapSet
+trigger1=!IsHelper
+trigger1=RoundState!=2||!Alive
+map="MemoriesRegenClock"
+value=0
+ignorehitpause=1
+[State -2, Memories regeneration clock]
+type=MapAdd
+trigger1=!IsHelper
+trigger1=Map(MemoriesTimer)>0&&RoundState=2&&Alive
+map="MemoriesRegenClock"
+value=1
+[State -2, Regenerate boost only]
+type=VarAdd
+trigger1=!IsHelper
+trigger1=Map(MemoriesTimer)>0&&RoundState=2&&Alive
+trigger1=Map(MemoriesRegenClock)%8=0
+fvar(2)=min(1.85,max(0,555-fvar(2)))
+[State -2, Memories timer]
+type=MapAdd
+trigger1=!IsHelper
+trigger1=Map(MemoriesTimer)>0&&RoundState=2&&Alive
+map="MemoriesTimer"
+value=-1
+[State -2, Reset Memories stars at combo end]
+type=MapSet
+triggerall=!IsHelper
+trigger1=RoundState!=2
+trigger2=NumEnemy
+trigger2=EnemyNear,MoveType!=H
+trigger3=NumEnemy
+trigger3=EnemyNear,StateNo=[120,159]
+map="MemoriesStarsUsed"
+value=0
+ignorehitpause=1
 [state lordmike]
 type=stopsnd
 trigger1= Matchover && Alive && Enemy,Name = "KENOH"

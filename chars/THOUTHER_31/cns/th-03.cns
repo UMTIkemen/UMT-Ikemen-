@@ -437,6 +437,20 @@ value=2090
 [statedef 2050]
 type=a
 movetype=a
+[State 2050, Reset counter snapshot]
+type = MapSet
+trigger1 = Time = 0
+map = "Thouther2050Counter"
+value = 0
+ignorehitpause = 1
+
+[State 2050, Counter snapshot before contact]
+type = MapSet
+triggerall = NumEnemy
+trigger1 = !MoveHit
+map = "Thouther2050Counter"
+value = (EnemyNear, MoveType = A)
+
 [state ]
 type=changeanim
 trigger1=anim!=2050
@@ -900,6 +914,19 @@ value=5100
 ;---------------------------------------------------------------------------
 [statedef 2100]
 movetype=a
+[State 2100, Mid-combo install damage penalty]
+type = MapSet
+trigger1 = Time = 0
+map = "InstallDamagePenalty"
+value = NumEnemy && P2MoveType = H
+ignorehitpause = 1
+
+[State 2100, Reset combo pushback baseline]
+type = MapSet
+trigger1 = Time = 0
+map = "InstallPushbackBase"
+value = ifelse(NumEnemy && P2MoveType = H, sysvar(3)+sysvar(4), 0)
+
 [state ]
 type=changeanim
 trigger1=anim!=2100
@@ -944,7 +971,7 @@ trigger1=animelem=5
 value=s2000,10
 [state ]
 type=superpause
-trigger1=animelem=1,>0&&animelem=3,<0
+trigger1=Anim = 2100 && AnimElemTime(1) > 0 && AnimTime < -1
 time=2
 movetime=2
 darken=0

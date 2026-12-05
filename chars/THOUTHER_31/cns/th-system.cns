@@ -1,14 +1,41 @@
 [statedef -2]
+[State -2, Clear install damage penalty after combo]
+type = MapSet
+triggerall = !IsHelper && Map(InstallDamagePenalty)
+trigger1 = RoundState != 2
+trigger2 = NumEnemy = 0
+trigger3 = NumEnemy && P2MoveType != H
+map = "InstallDamagePenalty"
+value = 0
+ignorehitpause = 1
+
+[State -2, Clear install pushback baseline after combo]
+type = MapSet
+triggerall = !IsHelper && Map(InstallPushbackBase) != 0
+trigger1 = RoundState != 2
+trigger2 = NumEnemy = 0
+trigger3 = NumEnemy && P2MoveType != H
+map = "InstallPushbackBase"
+value = 0
+ignorehitpause = 1
+
 ; Never let the state 1350 hit-recovery bonus leak into another move.
 [State -2, 1350 Hit Recovery Cleanup]
 type = VarSet
 trigger1 = StateNo != 1350
 trigger1 = StateNo != 1390
 var(57) = 0
-[state ]
-type=attackmulset
-trigger1=1
-value=1
+[State -2, Install combo damage multiplier]
+type = AttackMulSet
+trigger1 = !IsHelper
+value = ifelse(Map(InstallDamagePenalty),0.8,1)
+ignorehitpause = 1
+
+[State -2, Helper install combo damage multiplier]
+type = AttackMulSet
+trigger1 = IsHelper
+value = ifelse(Root,Map(InstallDamagePenalty),0.8,1)
+ignorehitpause = 1
 [state ]
 type=assertspecial
 trigger1=1
