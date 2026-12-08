@@ -996,6 +996,12 @@ trigger1 = AnimElem = 5 && Random < 500
 value = 4, ifElse(Random < 500, 1, 2)
 channel = 0
 
+[State 250, ChangeAnim2]
+type = ChangeAnim2
+triggerall = prevstateno = 700
+trigger1 = time = 0 
+value = 252
+
 [State 250, Woosh Sound]
 type = PlaySnd
 trigger1 = AnimElem = 5
@@ -1026,6 +1032,49 @@ attr = S, NA
 hitFlag = MAF
 guardFlag = M
 priority = 4, Hit
+damage = ceil(ifElse(fvar(11) * 91 < 7, 7, fvar(11) * 91)), 0
+getPower = ifElse(!var(13), 216, 72) * !var(20), 36 * !var(20)
+givePower = 36, 36
+pauseTime = ifElse(var(20), 6, 12), ifElse(var(20), 6, 12)
+guard.pauseTime = ifElse(var(20), 6, 12), ifElse(var(20), 6, 12)
+animType = Hard
+air.animType = Back
+fall.animType = Back
+ground.type = Low
+air.type = Low
+ground.hitTime = 18 + 4 * var(9)
+ground.slideTime = 18 + 4 * var(9)
+guard.hitTime = 18
+air.hitTime = 120
+ground.velocity = ifElse(PrevStateNo = 700, -4.46927374302, ifElse(var(20), -5.52547201545, -11.0509440309)), ifElse(PrevStateNo = 700, -6.5625, 0)
+ground.cornerPush.velOff = 0
+guard.velocity = ifElse(var(20), -5.52547201545, -11.0509440309)
+guard.cornerPush.velOff = 0
+air.velocity = -4.46927374302, -6.5625
+air.cornerPush.velOff = 0
+yAccel = 0.5126953125
+fall = ifElse(PrevStateNo = 700, 1, 0)
+fall.recover = 1
+fall.recoverTime = 120
+hitSound = -1 + 0 * (var(31) := 5)
+guardSound = -1 + 0 * (var(32) := 0)
+sparkNo = -1 + 0 * (var(33) := 8012)
+guard.sparkNo = -1 + 0 * (var(34) := 8000)
+sparkxy = -10 + 0 * (var(35) := 68), var(36) := -58
+palFX.time = 12 * var(9)
+palFX.add = 255, 255, 255
+palFX.sinAdd = -255, -255, -255, 48
+
+[State 250, HitDef]
+type = HitDef
+triggerall = prevstateno = 700
+trigger1 = !var(16) && (var(15) < 1 || var(20))
+trigger1 = AnimElem = 6
+forceNoFall = !var(20)
+attr = S, NA
+hitFlag = MAF
+guardFlag = M
+priority = 7, Hit
 damage = ceil(ifElse(fvar(11) * 91 < 7, 7, fvar(11) * 91)), 0
 getPower = ifElse(!var(13), 216, 72) * !var(20), 36 * !var(20)
 givePower = 36, 36
