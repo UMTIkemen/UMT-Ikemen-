@@ -1653,7 +1653,7 @@ persistent = 0
 ignorehitpause = 1
 
 [State 3005, Juggle Points]
-type = ParentVarAdd
+type = null;ParentVarAdd
 trigger1 = !Time
 trigger1 = MoveContact && NumTarget
 var(15) = 1
@@ -1664,6 +1664,18 @@ ignorehitpause = 1
 type = VarSet
 trigger1 = MoveContact && NumTarget
 var(18) = 1
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(15) = 0
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(16) = 0
 ignorehitpause = 1
 
 [State 3005, ProjContact]
@@ -1859,7 +1871,7 @@ persistent = 0
 ignorehitpause = 1
 
 [State 3055, Juggle Points]
-type = ParentVarAdd
+type = null;ParentVarAdd
 trigger1 = !Time
 trigger1 = MoveContact && NumTarget
 var(15) = 1
@@ -1870,6 +1882,18 @@ ignorehitpause = 1
 type = VarSet
 trigger1 = MoveContact && NumTarget
 var(18) = 1
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(15) = 0
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(16) = 0
 ignorehitpause = 1
 
 [State 3055, ProjContact]
@@ -2070,7 +2094,7 @@ persistent = 0
 ignorehitpause = 1
 
 [State 3305, Juggle Points]
-type = ParentVarAdd
+type = null;ParentVarAdd
 trigger1 = !Time
 trigger1 = MoveContact && NumTarget
 var(15) = 1
@@ -2088,6 +2112,18 @@ type = ParentVarSet
 trigger1 = MoveContact && NumTarget
 trigger1 = Root, StateNo = [3300,3399]
 var(18) = 1
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(15) = 0
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(16) = 0
 ignorehitpause = 1
 
 [State 3305, ChangeState]
@@ -2281,7 +2317,7 @@ persistent = 0
 ignorehitpause = 1
 
 [State 3355, Juggle Points]
-type = ParentVarAdd
+type = null;ParentVarAdd
 trigger1 = !Time
 trigger1 = MoveContact && NumTarget
 var(15) = 1
@@ -2299,6 +2335,18 @@ type = ParentVarSet
 trigger1 = MoveContact && NumTarget
 trigger1 = Root, StateNo = [3300,3399]
 var(18) = 1
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(15) = 0
+ignorehitpause = 1
+
+[State 3005, Reset Juggle]
+type = ParentVarSet
+trigger1 = MoveHit
+var(16) = 0
 ignorehitpause = 1
 
 [State 3355, ChangeState]
