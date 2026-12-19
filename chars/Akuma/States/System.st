@@ -5112,7 +5112,7 @@ ignoreHitPause = 1
 
 [State -3, Cancel Check]
 type = VarSet
-triggerAll = StateNo != 220 || MoveContact
+;triggerAll = StateNo != 220 || MoveContact
 triggerAll = MoveContact || var(18)
 trigger1 = var(20) && (StateNo = [200,699])
 trigger2 = var(20) && (StateNo = [1000,2999]) && (MoveContact || var(18))
@@ -5132,7 +5132,7 @@ trigger15 = StateNo = 430
 trigger16 = StateNo = 440 && AnimElemTime(6) < 0
 trigger17 = StateNo = 450 && AnimElemTime(5) < 0
 trigger18 = StateNo = 222 && AnimElemTime(6) < 0
-trigger19 = StateNo = 220 && MoveContact
+;trigger19 = StateNo = 220 && MoveContact
 var(6) = 1
 ignoreHitPause = 1
 
